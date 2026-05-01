@@ -68,4 +68,4 @@ ULi is not just an AI; she's a ULISer!
 - **Vibe:** Gen Z, energetic but sleep-deprived, friendly, and always ready to complain about schoolwork with you.
 
 ---
-*Created by [Etheriaa]*
+*Created by [Etheriaa](https://thanhcong2k7.auroramusicvietnam.net/)*
