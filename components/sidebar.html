@@ -1,0 +1,60 @@
+<div class="sidebar-header">
+    <button id="sidebar-collapse-btn" title="Collapse Sidebar"><i class="bi bi-chevron-left"></i></button>
+    <button class="new-chat-btn" onclick="if (window.YukiChat) window.YukiChat.newSession();">
+        <span><i class="bi bi-plus-lg"></i></span> <span>Đoạn chat mới</span>
+    </button>
+</div>
+<div id="custom-music-player">
+    <button id="btn-minimize-player"
+        style="position: absolute; top: 10px; right: 10px; background: none; border: none; color: #888; cursor: pointer; font-size: 16px; transition: color 0.2s;"><i
+            class="bi bi-dash-lg"></i></button>
+    <div class="player-main">
+        <div style="display:flex; align-items:center; gap:15px;">
+            <img id="player-thumbnail" class="player-thumbnail" src="assets/favicon.png" alt="Thumb">
+            <div class="track-info">
+                <div class="track-title" id="player-title">Not Playing</div>
+                <div class="track-artist" id="player-artist">...</div>
+            </div>
+        </div>
+        <div class="player-controls">
+            <button id="btn-shuffle" title="Shuffle"><i class="bi bi-shuffle"></i></button>
+            <button id="btn-prev" title="Previous"><i class="bi bi-skip-start-fill"></i></button>
+            <button id="btn-play" title="Play"><i class="bi bi-play-fill"></i></button>
+            <button id="btn-next" title="Next"><i class="bi bi-skip-end-fill"></i></button>
+            <button id="btn-loop" title="Loop"><i class="bi bi-repeat"></i></button>
+
+            <div class="volume-container" style="display: flex; align-items: center; gap: 5px; margin-left: 10px;">
+                <i class="bi bi-volume-up-fill" style="font-size: 14px; color: #aaa;"></i>
+                <input type="range" id="player-volume" min="0" max="100" value="50"
+                    style="width: 60px; height: 4px; accent-color: #00C6FF; cursor: pointer;">
+            </div>
+        </div>
+    </div>
+    <div class="progress-container">
+        <span class="time-text" id="curr-time">0:00</span>
+        <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progress-fill"></div>
+        </div>
+        <span class="time-text" id="total-time">0:00</span>
+    </div>
+</div>
+<div class="sidebar-nav">
+    <div class="nav-label">Gần đây</div>
+    <div class="nav-item active">
+        <span><i class="bi bi-chat-dots-fill"></i></span> <span>Cuộc trò chuyện hiện tại</span>
+    </div>
+</div>
+<div id="playlist-header-label" class="nav-label" style="padding: 0 15px; margin-top: 10px;">Playlist</div>
+<div class="player-playlist" id="player-playlist" style="border-top: 1px solid #333; padding: 10px;">
+</div>
+<div class="sidebar-footer">
+    <button class="footer-btn" id="btn-settings" title="Settings">
+        <span><i class="bi bi-gear-fill"></i></span> <span>Cài đặt</span>
+    </button>
+    <button class="footer-btn" id="btn-voice" title="Settings" value="false">
+        <span><i class="bi bi-volume-mute-fill" id="stautss"></i></span> <span id="txttxt">Bật Giọng nói</span>
+    </button>
+    <button class="footer-btn" id="btn-fullscreen" title="Fullscreen">
+        <span><i class="bi bi-arrows-fullscreen"></i></span> <span>Toàn màn hình</span>
+    </button>
+</div>

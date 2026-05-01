@@ -1,0 +1,37 @@
+{
+   "action": {
+      "default_popup": "data/popup/index.html"
+   },
+   "background": {
+      "service_worker": "worker.js"
+   },
+   "commands": {
+      "_execute_action": {
+      },
+      "open-interface": {
+         "description": "Open the interface in a window"
+      }
+   },
+   "default_locale": "en",
+   "description": "__MSG_description__",
+   "homepage_url": "https://webextension.org/listing/alarm.html",
+   "icons": {
+      "128": "data/icons/128.png",
+      "16": "data/icons/16.png",
+      "256": "data/icons/256.png",
+      "32": "data/icons/32.png",
+      "48": "data/icons/48.png",
+      "512": "data/icons/512.png",
+      "64": "data/icons/64.png"
+   },
+   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAgC5mHVfOwPEw5AYHfPnRUSrf6k5wG/pW2cqExBrNiPJBheLKiJ4k1A3LjqHif2y8KcSB6REpWsvd8SCECH6ubQ+ekqU8WbwcGA9GVbJQQ0i+kiUXP5/+f1E52sZvWewGrw/G9AUztvJyX4iiDGxCnLVz7Yuv+7M1mZ8t90rSP/0KNJYkahErC3okvNbqFK191JvscCo8y2WRGxI29W+qaagcM19M2m3sTbpGDaxAO+ORe85kE/qfTmM3IdxdcBK5RiCduYqvM1hxCBWxuj7g0ho9hUYxViB4EhCBvVyuOHvouNTlqN3iwvhFwkf0quG6vTHws1BXQb7EGROGRydp9wIDAQAB",
+   "manifest_version": 3,
+   "name": "Alarm, Timer and Stopwatch",
+   "offline_enabled": true,
+   "options_ui": {
+      "page": "data/options/index.html"
+   },
+   "permissions": [ "storage", "alarms", "idle", "contextMenus" ],
+   "update_url": "https://clients2.google.com/service/update2/crx",
+   "version": "0.2.9"
+}

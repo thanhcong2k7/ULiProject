@@ -1,0 +1,142 @@
+<div class="app-sidebar">
+    <div class="modal-box">
+        <div class="modal-header">
+            <span><i class="bi bi-gear-fill" style="margin-right: 10px;"></i>Settings</span>
+            <button class="modal-close"><i class="bi bi-x-lg"></i></button>
+        </div>
+        <div class="modal-body">
+            <div class="settings-sidebar">
+                <button class="settings-cat-btn active" data-target="sect-background"><i class="bi bi-image"></i>
+                    Appearance</button>
+                <button class="settings-cat-btn" data-target="sect-music"><i class="bi bi-music-note-beamed"></i>
+                    Music</button>
+                <button class="settings-cat-btn" data-target="sect-about"><i class="bi bi-info-circle"></i>
+                    About</button>
+            </div>
+            <div class="settings-content">
+                <div id="sect-background" class="settings-section active">
+                    <div class="modal-section-title">Background</div>
+                    <div class="bg-grid" id="bg-options-grid"></div>
+                    <div style="margin-top: 15px; display: flex; gap: 10px;">
+                        <input type="text" id="custom-bg-input" placeholder="Paste image URL..."
+                            style="flex: 1; padding: 10px; border-radius: 6px; border: 1px solid #444; background: #2a2a2a; color: #fff; font-size: 14px;">
+                        <button id="btn-custom-bg"
+                            style="padding: 10px 20px; background: #00C6FF; border: none; border-radius: 6px; color: #fff; cursor: pointer; font-weight: 500;">Set</button>
+                    </div>
+
+                    <div style="margin-top: 20px; border-top: 1px solid #333; padding-top: 15px;">
+                        <div class="modal-section-title" style="font-size: 16px;">Widgets</div>
+
+                        <div style="margin-bottom: 15px;">
+                            <label
+                                style="display: flex; align-items: center; gap: 10px; cursor: pointer; color: #eee; margin-bottom: 8px;">
+                                <input type="checkbox" id="toggle-clock-widget"> Enable Widget
+                            </label>
+                        </div>
+
+                        <div id="widget-settings-panel"
+                            style="padding-left: 10px; border-left: 2px solid #333; display: flex; flex-direction: column; gap: 15px;">
+                            <!-- Font -->
+                            <div>
+                                <label style="display:block; color:#aaa; font-size:12px; margin-bottom:5px;">Font
+                                    Style</label>
+                                <select id="clock-font-select"
+                                    style="background:#2a2a2a; color:#fff; border:1px solid #444; padding:8px; border-radius:4px; width:100%; outline:none;">
+                                    <option value="'Inter', sans-serif">Modern (Inter)</option>
+                                    <option value="'JetBrains Mono', monospace">Digital (Mono)</option>
+                                    <option value="'Playfair Display', serif">Elegant (Serif)</option>
+                                    <option value="'Caveat', cursive">Handwritten</option>
+                                    <option value="'Orbitron', sans-serif">Retro Sci-Fi</option>
+                                </select>
+                            </div>
+
+                            <!-- Components -->
+                            <div>
+                                <label
+                                    style="display:block; color:#aaa; font-size:12px; margin-bottom:5px;">Visibility</label>
+                                <div style="display: flex; gap: 20px;">
+                                    <label
+                                        style="display: flex; align-items: center; gap: 8px; cursor: pointer; color: #ccc; font-size: 13px;">
+                                        <input type="checkbox" id="toggle-clock-time" checked> Time & Weather
+                                    </label>
+                                    <label
+                                        style="display: flex; align-items: center; gap: 8px; cursor: pointer; color: #ccc; font-size: 13px;">
+                                        <input type="checkbox" id="toggle-clock-cal" checked> Calendar
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Format -->
+                            <div>
+                                <label style="display:block; color:#aaa; font-size:12px; margin-bottom:5px;">Time
+                                    Format</label>
+                                <div style="display: flex; gap: 20px;">
+                                    <label
+                                        style="display: flex; align-items: center; gap: 8px; cursor: pointer; color: #ccc; font-size: 13px;">
+                                        <input type="radio" name="clock-fmt" value="12"> 12H
+                                    </label>
+                                    <label
+                                        style="display: flex; align-items: center; gap: 8px; cursor: pointer; color: #ccc; font-size: 13px;">
+                                        <input type="radio" name="clock-fmt" value="24" checked> 24H
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="sect-music" class="settings-section">
+                    <div class="modal-section-title"><i class="fa-brands fa-youtube"></i>YouTube Music</div>
+                    <div style="margin-bottom: 15px;">
+                        <label style="display:block; color:#aaa; font-size:13px; margin-bottom:5px;">YouTube URL</label>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="text" id="yt-playlist-input" placeholder="e.g., PLMC9KNkIncK..."
+                                style="flex: 1; padding: 10px; border-radius: 6px; border: 1px solid #444; background: #2a2a2a; color: #fff; font-size: 14px;">
+                            <button id="btn-save-yt"
+                                style="padding: 10px 20px; background: #ff0000; border: none; border-radius: 6px; color: #fff; cursor: pointer; font-weight: 500;">Load</button>
+                        </div>
+                        <p style="color:#666; font-size:12px; margin-top:5px;">Dán link tới playlist hoặc video YouTube
+                            để
+                            load danh sách.</p>
+                        <p style="color:#666; font-size:12px; margin-top:5px;">API powered by Aurora Music Vietnam.</p>
+                    </div>
+                </div>
+
+                <div id="sect-about" class="settings-section">
+                    <div style="text-align: center; margin-bottom: 20px;">
+                        <img style="width: 120px; height: auto" src="assets/favicon.png" alt="Thumb">
+                        <h2 style="margin: 0; color: #fff; font-weight: 500; letter-spacing: 1px;">ULi Project</h2>
+                        <p style="margin: 5px 0 0; color: #00C6FF; font-size: 13px;">Simply a hobbyist project.</p>
+                    </div>
+
+                    <div
+                        style="background: rgba(255,255,255,0.05); border-radius: 8px; padding: 15px; margin-bottom: 20px;">
+                        <div style="display: grid; grid-template-columns: 100px 1fr; gap: 10px; font-size: 14px;">
+                            <div style="color: #888;">Version</div>
+                            <div style="color: #eee;">0.36.18-alpha</div>
+
+                            <div style="color: #888;">Model</div>
+                            <div style="color: #eee;">ULi</div>
+
+                            <div style="color: #888;">Engine</div>
+                            <div style="color: #eee;">PixiJS + Live2D SDK</div>
+
+                            <div style="color: #888;">Chatbot</div>
+                            <div style="color: #eee;">Gemini 2.5 Flash</div>
+                        </div>
+                    </div>
+
+                    <div class="modal-section-title" style="font-size: 16px; margin-bottom: 10px;">Credits</div>
+                    <p style="color: #aaa; font-size: 13px;">
+                        Made with ❤️ by <a href="https://thanhcong2k7.auroramusicvietnam.net/"
+                            style="color: #00C6FF; text-decoration: none;">Etheriaa</a>.
+                    </p>
+                    <p style="color: #aaa; font-size: 13px; line-height: 1.6; margin-bottom: 5px;">
+                        Hosted by <a href="https://auroramusicvietnam.net"><strong style="color: #fff;">Aurora Music
+                                Vietnam</strong></a>.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

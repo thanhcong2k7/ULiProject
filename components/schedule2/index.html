@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timetable Maker</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+        <!-- Main Timetable Area -->
+        <div class="timetable-wrapper">
+            <div class="timetable-header" id="timetable-header">
+                <div class="time-col-header"></div>
+                <div class="days-header-container" id="days-header">
+                    <!-- Days dynamically injected here -->
+                </div>
+            </div>
+            <div class="timetable-body">
+                <div class="time-col-body" id="time-col">
+                    <!-- Times dynamically injected here -->
+                </div>
+                <div class="days-body-container" id="days-body">
+                    <div class="grid-lines" id="grid-lines"></div>
+                    <!-- Day columns dynamically injected here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Sidebar Controls -->
+        <div class="sidebar">
+            <button class="sidebar-btn btn-dark" onclick="openModal('modal-add')">
+                <span class="btn-text">Add</span>
+                <i class="fa-solid fa-calendar-plus"></i>
+            </button>
+            <button class="sidebar-btn" onclick="openModal('modal-settings')">
+                <span class="btn-text">Settings</span>
+                <i class="fa-solid fa-calendar-days"></i>
+            </button>
+            <button class="sidebar-btn" onclick="openModal('modal-background')">
+                <span class="btn-text">Background</span>
+                <i class="fa-regular fa-image"></i>
+            </button>
+            <button class="sidebar-btn">
+                <span class="btn-text">Share</span>
+                <i class="fa-solid fa-share-square"></i>
+            </button>
+            <button class="sidebar-btn" onclick="resetEvents()">
+                <span class="btn-text">Reset</span>
+                <i class="fa-solid fa-broom"></i>
+            </button>
+
+            <div class="action-icons">
+                <button class="icon-btn"><i class="fa-regular fa-image"></i></button>
+                <button class="icon-btn"><i class="fa-solid fa-print"></i></button>
+                <button class="icon-btn"><i class="fa-regular fa-file-alt"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals Overlay -->
+    <div class="modal-overlay hidden" id="modal-overlay"></div>
+
+    <!-- Add Event Modal -->
+    <div class="modal hidden" id="modal-add">
+        <div class="modal-header">
+            <h3><i class="fa-solid fa-calendar-plus"></i> Add event</h3>
+            <button class="close-btn" onclick="closeModal('modal-add')"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label>Title</label>
+                <div class="input-with-icon">
+                    <i class="fa-solid fa-tag"></i>
+                    <input type="text" id="add-title">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Day(s)</label>
+                <div class="multi-toggle" id="add-days">
+                    <button class="toggle-btn active" data-val="Mon">Mon</button>
+                    <button class="toggle-btn" data-val="Tue">Tue</button>
+                    <button class="toggle-btn" data-val="Wed">Wed</button>
+                    <button class="toggle-btn" data-val="Thu">Thu</button>
+                    <button class="toggle-btn" data-val="Fri">Fri</button>
+                    <button class="toggle-btn" data-val="Sat">Sat</button>
+                    <button class="toggle-btn" data-val="Sun">Sun</button>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Start time - End time</label>
+                <div class="time-range">
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-hourglass-start"></i>
+                        <input type="time" id="add-start-time" value="08:25">
+                    </div>
+                    <div class="input-with-icon">
+                        <input type="time" id="add-end-time" value="09:00">
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <div class="input-with-icon align-top">
+                    <i class="fa-solid fa-info-circle"></i>
+                    <textarea id="add-desc" rows="3"></textarea>
+                </div>
+            </div>
+            <button class="action-btn" onclick="addEvent()">Add</button>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal hidden" id="modal-settings">
+        <div class="modal-header">
+            <h3><i class="fa-solid fa-calendar-check"></i> Schedule settings</h3>
+            <button class="close-btn" onclick="closeModal('modal-settings')"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('settings', 'layout')"><i
+                    class="fa-solid fa-border-all"></i> Layout</button>
+            <button class="tab-btn" onclick="switchTab('settings', 'time')"><i class="fa-regular fa-clock"></i>
+                Time</button>
+            <button class="tab-btn" onclick="switchTab('settings', 'event')"><i class="fa-solid fa-calendar-day"></i>
+                Event</button>
+        </div>
+
+        <div class="modal-body tab-content" id="tab-layout">
+            <div class="form-group row-toggle">
+                <label>Show title</label>
+                <div class="multi-toggle single-select" id="set-show-title">
+                    <button class="toggle-btn active" data-val="true">Yes</button>
+                    <button class="toggle-btn" data-val="false">No</button>
+                </div>
+            </div>
+            <div class="form-group row-toggle">
+                <label>First day of week</label>
+                <div class="multi-toggle single-select" id="set-first-day">
+                    <button class="toggle-btn active" data-val="Mon">Monday</button>
+                    <button class="toggle-btn" data-val="Sun">Sunday</button>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Day(s)</label>
+                <div class="multi-toggle" id="set-visible-days">
+                    <button class="toggle-btn active" data-val="Mon">Mon</button>
+                    <button class="toggle-btn active" data-val="Tue">Tue</button>
+                    <button class="toggle-btn active" data-val="Wed">Wed</button>
+                    <button class="toggle-btn active" data-val="Thu">Thu</button>
+                    <button class="toggle-btn active" data-val="Fri">Fri</button>
+                    <button class="toggle-btn active" data-val="Sat">Sat</button>
+                    <button class="toggle-btn active" data-val="Sun">Sun</button>
+                </div>
+            </div>
+            <div class="form-group row-toggle">
+                <label>Show dates</label>
+                <div class="multi-toggle single-select" id="set-show-dates">
+                    <button class="toggle-btn active" data-val="true">Yes</button>
+                    <button class="toggle-btn" data-val="false">No</button>
+                </div>
+            </div>
+            <button class="action-btn" onclick="updateSettings()">Update</button>
+        </div>
+
+        <div class="modal-body tab-content hidden" id="tab-time">
+            <div class="form-group row-toggle">
+                <label>Clock type</label>
+                <div class="multi-toggle single-select" id="set-clock-type">
+                    <button class="toggle-btn" data-val="12">12-Hour</button>
+                    <button class="toggle-btn active" data-val="24">24-Hour</button>
+                </div>
+            </div>
+            <div class="form-group row-toggle">
+                <label>Line spacing (minutes)</label>
+                <div class="multi-toggle single-select" id="set-line-spacing">
+                    <button class="toggle-btn" data-val="15">15</button>
+                    <button class="toggle-btn" data-val="30">30</button>
+                    <button class="toggle-btn active" data-val="60">60</button>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Start hour - End hour</label>
+                <div class="time-range">
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-ruler-vertical"></i>
+                        <input type="number" id="set-start-hour" value="8" min="0" max="23">
+                    </div>
+                    <div class="input-with-icon">
+                        <input type="number" id="set-end-hour" value="17" min="1" max="24">
+                    </div>
+                </div>
+            </div>
+            <button class="action-btn" onclick="updateSettings()">Update</button>
+        </div>
+
+        <div class="modal-body tab-content hidden" id="tab-event">
+            <div class="form-group row-toggle">
+                <label>Auto select color</label>
+                <div class="multi-toggle single-select" id="set-auto-color">
+                    <button class="toggle-btn active" data-val="true">Yes</button>
+                    <button class="toggle-btn" data-val="false">No</button>
+                </div>
+            </div>
+            <div class="form-group row-toggle">
+                <label>Show time in events</label>
+                <div class="multi-toggle single-select" id="set-show-time">
+                    <button class="toggle-btn active" data-val="true">Yes</button>
+                    <button class="toggle-btn" data-val="false">No</button>
+                </div>
+            </div>
+            <div class="form-group row-toggle">
+                <label>Stretch to fit content</label>
+                <div class="multi-toggle single-select" id="set-stretch">
+                    <button class="toggle-btn active" data-val="true">Yes</button>
+                    <button class="toggle-btn" data-val="false">No</button>
+                </div>
+            </div>
+            <div class="form-group row-toggle">
+                <label>Center text</label>
+                <div class="multi-toggle single-select" id="set-center">
+                    <button class="toggle-btn active" data-val="true">Yes</button>
+                    <button class="toggle-btn" data-val="false">No</button>
+                </div>
+            </div>
+            <button class="action-btn" onclick="updateSettings()">Update</button>
+        </div>
+    </div>
+
+    <!-- Background Modal -->
+    <div class="modal hidden" id="modal-background">
+        <div class="modal-header">
+            <h3><i class="fa-solid fa-image"></i> Configure background</h3>
+            <button class="close-btn" onclick="closeModal('modal-background')"><i
+                    class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('background', 'color')"><i
+                    class="fa-solid fa-fill-drip"></i> Color</button>
+            <button class="tab-btn" onclick="switchTab('background', 'upload')"><i
+                    class="fa-solid fa-file-arrow-up"></i> Upload image</button>
+        </div>
+
+        <div class="modal-body tab-content" id="tab-color">
+            <div class="form-group">
+                <div class="input-with-icon">
+                    <i class="fa-solid fa-fill-drip"></i>
+                    <input type="color" id="bg-color-picker" value="#9eb6ce">
+                </div>
+            </div>
+            <button class="action-btn" onclick="applyBackground('color')">Apply</button>
+        </div>
+
+        <div class="modal-body tab-content hidden" id="tab-upload">
+            <div class="form-group">
+                <div class="input-with-icon">
+                    <i class="fa-solid fa-upload"></i>
+                    <input type="file" id="bg-image-upload" accept="image/*">
+                </div>
+            </div>
+            <button class="action-btn" onclick="applyBackground('image')">Apply</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
